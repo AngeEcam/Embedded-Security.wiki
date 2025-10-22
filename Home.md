@@ -10,7 +10,7 @@ The vault will prompt to input a password. When correctly entered, a hash of the
 
 The main objective of this lab is to learn how to perform an attack on an embedded system and then come up with an effective defense.
 
-= Attack Tree =
+# Attack Tree 
 
 = Choice and justification of the attack vector =
 
