@@ -12,18 +12,18 @@ The main objective of this lab is to learn how to perform an attack on an embedd
 
 # Attack Tree 
 
-= Choice and justification of the attack vector =
+# Choice and justification of the attack vector 
 
-= Attack implementation =
+# Attack implementation 
 
-= Results =
+# Results 
 
-= Vulnerability assessment =
+# Vulnerability assessment 
 
-= Design of a countermeasure =
+# Design of a countermeasure 
 
-= Secondary attack and improvement =
+# Secondary attack and improvement 
 
-= Conclusion = 
+# Conclusion 
 
 
