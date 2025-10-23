@@ -26,6 +26,7 @@ To maintain the project’s objectives and demonstrate a reproducible and verifi
 # Attack implementation 
 ## Overview
 The attack is implemented as a small toolchain around the firmware ELF and a few helper scripts. The main entry point is run.py. On a macOS workstation the whole workflow is executed from the firmware directory with:
+
 ```bash
 # in the folder containing run.py and the ELF:
 python3 run.py
@@ -37,12 +38,15 @@ python3 run.py
 3. (optionally) try those candidates against the physical device over serial using test_candidates.py if a device is connected,
 4. parse the serial log to find the target hash and salt returned by the vault,
 5. feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
+
 ## Preconditions / environment
-	•	Environment Python 3 installed (you run python3 run.py).
+* Environment Python 3 installed (you run python3 run.py).
+
 ### Required external utilities/libraries:
-	•	strings command (part of macOS developer tools; run.py calls it).
-	•	Python libs: pyserial if you want to use the serial probing (test_candidates.py), and optionally pycryptodome to enable
+* strings command (part of macOS developer tools; run.py calls it).
+* Python libs: pyserial if you want to use the serial probing (test_candidates.py), and optionally pycryptodome to enable
 Keccak/SHA3/HMAC-SHA3 in identify_hash.py. identify_hash.py will still try standard hashlib algorithms if pycryptodome is absent.
+
 ### Files required in the same folder:
 	•	run.py (main orchestrator)
 	•	secure_sketch_v20251015.1.elf (the firmware)
