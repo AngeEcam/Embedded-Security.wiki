@@ -123,8 +123,8 @@ To reproduce the attack and verification steps, follow resources below:
 
 First, you need an Arduino Uno and a USB TTL. Then you can see how we connect them together.
 ```bash
-RX USB-TTL --> Arduino D10
-TX USB-TTL --> Arduino D11
+TX USB-TTL --> Arduino D10
+RX USB-TTL --> Arduino D11
 GND USB-TTL --> GND Arduino
 5V --> 5V Arduino
 ```
@@ -132,9 +132,10 @@ Important: the Arduino Uno hardware UART pins are D0 (RX) and D1 (TX). D10/D11 a
 
 Then connect de USB-TTL to your computer with the usb cable, you should have something like that :
 
-![Wiring diagram](https://raw.githubusercontent.com/<user>/<repo>/main/docs/img/wiring.png)
+![Wiring pic]([USB-TTL_TO_Arduino.jpg](https://github.com/AngeEcam/Embedded-Security/blob/master/img/USB-TTL_TO_Arduino.jpg))
 
-After that flash the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki and download the project repo: https://github.com/AngeEcam/Embedded-Security.git
+After that flash the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki 
+and download the project repo: https://github.com/AngeEcam/Embedded-Security.git
 
 Next navigate in the project folder and run:
 ```bash
@@ -142,9 +143,16 @@ python3 run.py
 ```
 
 # Results 
+The attack was successfully completed.
+
+After running the run.py pipeline, the scripts correctly extracted readable strings from the firmware ELF, generated prioritized password candidates, and tested them against the vault’s response.
+The program was able to retrieve the target hash and salt from the serial log, and then used the identify_hash.py routine to identify which hashing algorithm and mode were applied to the secret phrase.
+
+The matching candidate was found and confirmed, proving that the firmware stores sensitive data and performs hash comparisons in a predictable and unprotected way.
+The found.txt output file contained the details of the successful match, including the algorithm and combination mode (salt+password, password+salt, or HMAC variant).
 
 # Vulnerability assessment 
-
+CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:H/IR:L/AR:L/MAV:L/MAC:L/MAT:N/MPR:N/MUI:N/MVC:H/MVI:L/MVA:N/MSC:N/MSI:N/MSA:N/S:N/AU:Y/R:U/V:C/RE:L/U:Amber
 # Design of a countermeasure 
 
 # Secondary attack and improvement 
