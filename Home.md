@@ -18,9 +18,11 @@ Initially, the goal was to interface the ChipWhisperer Nano with the target (an 
 To maintain the project’s objectives and demonstrate a reproducible and verifiable exploit, the focus shifted toward a software-based attack directly on the ELF binary of the vault firmware.
 
 ***This software attack vector was chosen because :***
+
 *It directly targets the same vulnerability that a physical attack would exploit (lack of protection and information leakage within the firmware).
 *It remains fully reproducible without requiring physical measurement equipment.
 *It allows clear observation and validation of the attack path and retrieval of the secret.
+```
 
 
 
