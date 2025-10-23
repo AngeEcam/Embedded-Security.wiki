@@ -43,56 +43,59 @@ python3 run.py
 * Environment Python 3 installed (you run python3 run.py).
 
 ### Required external utilities/libraries:
+
 * strings command (part of macOS developer tools; run.py calls it).
 * Python libs: pyserial if you want to use the serial probing (test_candidates.py), and optionally pycryptodome to enable
 Keccak/SHA3/HMAC-SHA3 in identify_hash.py. identify_hash.py will still try standard hashlib algorithms if pycryptodome is absent.
 
 ### Files required in the same folder:
-	•	run.py (main orchestrator)
-	•	secure_sketch_v20251015.1.elf (the firmware)
-	•	identify_hash.py, test_candidates.py (helpers)
-	•	Invocation: python3 run.py from the directory above.
+
+* run.py (main orchestrator)
+* secure_sketch_v20251015.1.elf (the firmware)
+* identify_hash.py, test_candidates.py (helpers)
+* Invocation: python3 run.py from the directory above.
 
 ## Step-by-step implementation (what the scripts do)
 ### Strings extraction (ELF → strings_all.txt)
+**run.py runs the system strings utility on the ELF:**
 
-***run.py runs the system strings utility on the ELF:***
+* function: extract_strings(firmware="firmware.elf", minlen=4, output_file="strings_all.txt")
+* command executed internally: strings -n 4 <firmware> > strings_all.txt
 
-	•	function: extract_strings(firmware="firmware.elf", minlen=4, output_file="strings_all.txt")
-	•	command executed internally: strings -n 4 <firmware> > strings_all.txt
+**Result files:**
 
-***Result files:***
-
-	•	strings_all.txt — all printable substrings of the ELF.
+* strings_all.txt — all printable substrings of the ELF.
 This gives an initial candidate pool (function names, messages, salts, constant keys, debug strings, etc.).
 
 ### Prioritization & cleaning (strings_all.txt → candidates_prioritized.txt → cleaned_candidates.txt)
+**run.py filters and scores strings to produce a smaller candidate list:**
 
-***run.py filters and scores strings to produce a smaller candidate list:***
+* prioritize_strings(...) scores the strings (length, char composition, english-like words, likely passwords) and writes candidates_prioritized.txt.
+* clean_candidates(...) further normalizes/prunes the list and writes cleaned_candidates.txt
 
-	•	prioritize_strings(...) scores the strings (length, char composition, english-like words, likely passwords) and writes candidates_prioritized.txt.
-	•	clean_candidates(...) further normalizes/prunes the list and writes cleaned_candidates.txt
+**Result files:**
 
-***Result files:***
+* candidates_prioritized.txt — sorted candidate list.
+* cleaned_candidates.txt — final candidate list used for hash identification or serial testing.
 
-	•	candidates_prioritized.txt — sorted candidate list.
-	•	cleaned_candidates.txt — final candidate list used for hash identification or serial testing.
 ### Serial probing (test_candidates.py)
 run.py can attempt candidates over serial (this code is also provided as test_candidates.py)
-Key details from test_candidates.py:
-	•	Usage from the script: python3 test_candidates.py <candidates_file> [serial_port] [baud]
-	•	Default serial device: '/dev/cu.usbserial-1130' (You need to change that part) and default baud 9600.
-	•	It sends a candidate, waits for the vault response, and looks for ACCESS GRANTED / ACCESS DENIED messages in the serial output.
+**Key details from test_candidates.py:**
 
-***Result files (when enabled):***
-	•	serial_log.txt — raw serial transcript captured by the script.
-	•	serial_summary.txt / serial_filtered.txt — filtered/summary data used later by run.py.
+* Usage from the script: python3 test_candidates.py <candidates_file> [serial_port] [baud]
+* Default serial device: '/dev/cu.usbserial-1130' (You need to change that part) and default baud 9600.
+* It sends a candidate, waits for the vault response, and looks for ACCESS GRANTED / ACCESS DENIED messages in the serial output.
+
+**Result files (when enabled):**
+
+* serial_log.txt — raw serial transcript captured by the script.
+* serial_summary.txt / serial_filtered.txt — filtered/summary data used later by run.py.
 
 ### Parse the serial log and extract the target hash + salt
+**run.py contains parse_serial_log() and extract_hash_and_salt() that:**
 
-***run.py contains parse_serial_log() and extract_hash_and_salt() that:***
-	•	scan the serial transcript for the vault response that includes the hash and the salt,
-	•	normalize them (hex / ascii), and return the target_hash and salt.
+* scan the serial transcript for the vault response that includes the hash and the salt,
+* normalize them (hex / ascii), and return the target_hash and salt.
 Why: the vault replies, on successful password input, with a hash of the secret keyphrase and the associated salt this is the core leakage that allows offline identification.
 
 ### Hash identification (identify_hash.py)
@@ -100,17 +103,18 @@ run.py calls identify_hash.py with:
 ```bash
 call_identify_script("cleaned_candidates.txt", target_hash, salt, script_path="identify_hash.py")
 ```
-***What identify_hash.py does (summary from the script):***
-	•	Iterates over the candidate passwords in cleaned_candidates.txt.
-	•	For each candidate it computes multiple hash variants and modes:
-	•	SHA256, SHA3-256, Keccak-256 (if pycryptodome available),
-	•	HMAC-SHA256, HMAC-SHA3 (if pycryptodome available).
-	•	For each algorithm it checks the modes: pwd, salt+pwd, pwd+salt, plus HMAC variants (salt as key or other combinations).
-	•	Stops on the first match and writes found.txt with details (algorithm, mode, matched candidate, line number, salt format).
+**What identify_hash.py does (summary from the script):**
 
-***Result files:***
-	•	found.txt — contains the discovered candidate and algorithm/mode when a match is found, or no file if none found.
-	•	If a match is found, run.py prints a confirmation: MATCH trouvé (voir found.txt).
+* Iterates over the candidate passwords in cleaned_candidates.txt.
+* For each candidate it computes multiple hash variants and modes:
+* SHA256, SHA3-256, Keccak-256 (if pycryptodome available),
+* HMAC-SHA256, HMAC-SHA3 (if pycryptodome available).
+* For each algorithm it checks the modes: pwd, salt+pwd, pwd+salt, plus HMAC variants (salt as key or other combinations).
+* Stops on the first match and writes found.txt with details (algorithm, mode, matched candidate, line number, salt format).
+
+**Result files:**
+* found.txt — contains the discovered candidate and algorithm/mode when a match is found, or no file if none found.
+* If a match is found, run.py prints a confirmation: MATCH trouvé (voir found.txt).
 
 
 
