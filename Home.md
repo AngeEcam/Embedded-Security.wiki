@@ -40,7 +40,7 @@ python3 run.py
 5. feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
 
 ## Preconditions / environment
-* macOS with Python 3 installed (you run python3 run.py).
+* Python environment on Vs code or other installed (you run python3 run.py).
 
 ### Required external utilities/libraries:
 
@@ -117,16 +117,27 @@ call_identify_script("cleaned_candidates.txt", target_hash, salt, script_path="i
 * If a match is found, run.py prints a confirmation: MATCH trouvé (voir found.txt).
 
 ## Reproducibility 
-To reproduce the attack and verification steps, follow the two resources below:
+To reproduce the attack and verification steps, follow resources below:
 
-* Flashing the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki
-* Download the project repo: https://github.com/AngeEcam/Embedded-Security.git
+### Wiring 
 
- 
-
-Run on macOS (In the project folder):
+First, you need an Arduino Uno and a USB TTL. Then you can see how we connect them together.
 ```bash
-# Clone (or download) the folder containing the scripts and the ELF, then:
+RX USB-TTL --> Arduino D10
+TX USB-TTL --> Arduino D11
+GND USB-TTL --> GND Arduino
+5V --> 5V Arduino
+```
+Important: the Arduino Uno hardware UART pins are D0 (RX) and D1 (TX). D10/D11 are general-purpose digital pins (often used for SPI / software serial), they are not the hardware serial pins but the firmware uses SoftwareSerial to reassign them.
+
+Then connect de USB-TTL to your computer with the usb cable, you should have something like that :
+
+![Wiring diagram](https://raw.githubusercontent.com/<user>/<repo>/main/docs/img/wiring.png)
+
+After that flash the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki and download the project repo: https://github.com/AngeEcam/Embedded-Security.git
+
+Next navigate in the project folder and run:
+```bash
 python3 run.py
 ```
 
