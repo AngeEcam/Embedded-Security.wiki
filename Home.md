@@ -30,7 +30,7 @@ The attack is implemented as a small toolchain around the firmware ELF and a few
 # in the folder containing run.py and the ELF:
 python3 run.py
 ```
-run.py orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
+**run.py** orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
 	1.	extract readable strings from the ELF,
 	2.	prioritize / clean candidate strings that look like possible passwords/phrases,
 	3.	(optionally) try those candidates against the physical device over serial using test_candidates.py if a device is connected,
