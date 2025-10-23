@@ -40,7 +40,7 @@ python3 run.py
 5. feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
 
 ## Preconditions / environment
-* Environment Python 3 installed (you run python3 run.py).
+* macOS with Python 3 installed (you run python3 run.py).
 
 ### Required external utilities/libraries:
 
@@ -116,7 +116,17 @@ call_identify_script("cleaned_candidates.txt", target_hash, salt, script_path="i
 * found.txt — contains the discovered candidate and algorithm/mode when a match is found, or no file if none found.
 * If a match is found, run.py prints a confirmation: MATCH trouvé (voir found.txt).
 
+## Reproducibility 
+To reproduce the attack and verification steps, follow the two resources below:
 
+* Flashing the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki
+* *Download the attack scripts and firmware** — all scripts and the ELF used in this write-up are available in the project repo:  
+  https://github.com/<user>/<repo>/tree/main/<path-to-files>
+
+Run on macOS:
+```bash
+# Clone (or download) the folder containing the scripts and the ELF, then:
+python3 run.py
 
 # Results 
 
