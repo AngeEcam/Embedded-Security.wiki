@@ -62,6 +62,18 @@ Keccak/SHA3/HMAC-SHA3 in identify_hash.py. identify_hash.py will still try stand
 
 	•	strings_all.txt — all printable substrings of the ELF.
 This gives an initial candidate pool (function names, messages, salts, constant keys, debug strings, etc.).
+
+## Prioritization & cleaning (strings_all.txt → candidates_prioritized.txt → cleaned_candidates.txt)
+
+***run.py filters and scores strings to produce a smaller candidate list:***
+
+	•	prioritize_strings(...) scores the strings (length, char composition, english-like words, likely passwords) and writes candidates_prioritized.txt.
+	•	clean_candidates(...) further normalizes/prunes the list and writes cleaned_candidates.txt
+
+***Result files:***
+
+	•	candidates_prioritized.txt — sorted candidate list.
+	•	cleaned_candidates.txt — final candidate list used for hash identification or serial testing.
 # Results 
 
 # Vulnerability assessment 
