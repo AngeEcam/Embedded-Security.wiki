@@ -120,13 +120,15 @@ call_identify_script("cleaned_candidates.txt", target_hash, salt, script_path="i
 To reproduce the attack and verification steps, follow the two resources below:
 
 * Flashing the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki
-* *Download the attack scripts and firmware** — all scripts and the ELF used in this write-up are available in the project repo:  
-  https://github.com/<user>/<repo>/tree/main/<path-to-files>
+* Download the project repo: https://github.com/AngeEcam/Embedded-Security.git
 
-Run on macOS:
+ 
+
+Run on macOS (In the project folder):
 ```bash
 # Clone (or download) the folder containing the scripts and the ELF, then:
 python3 run.py
+```
 
 # Results 
 
