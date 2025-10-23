@@ -54,10 +54,12 @@ Keccak/SHA3/HMAC-SHA3 in identify_hash.py. identify_hash.py will still try stand
 ### Strings extraction (ELF → strings_all.txt)
 
 ***run.py runs the system strings utility on the ELF:***
+
 	•	function: extract_strings(firmware="firmware.elf", minlen=4, output_file="strings_all.txt")
 	•	command executed internally: strings -n 4 <firmware> > strings_all.txt
 
 ***Result files:***
+
 	•	strings_all.txt — all printable substrings of the ELF.
 This gives an initial candidate pool (function names, messages, salts, constant keys, debug strings, etc.).
 # Results 
