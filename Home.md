@@ -31,6 +31,35 @@ The attack is implemented as a small toolchain around the firmware ELF and a few
 # in the folder containing run.py and the ELF:
 python3 run.py
 ```
+run.py orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
+	1.	extract readable strings from the ELF,
+	2.	prioritize / clean candidate strings that look like possible passwords/phrases,
+	3.	(optionally) try those candidates against the physical device over serial using test_candidates.py if a device is connected,
+	4.	parse the serial log to find the target hash and salt returned by the vault,
+	5.	feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
+
+## Preconditions / environment
+	•	Environment Python 3 installed (you run python3 run.py).
+### Required external utilities/libraries:
+	•	strings command (part of macOS developer tools; run.py calls it).
+	•	Python libs: pyserial if you want to use the serial probing (test_candidates.py), and optionally pycryptodome to enable
+Keccak/SHA3/HMAC-SHA3 in identify_hash.py. identify_hash.py will still try standard hashlib algorithms if pycryptodome is absent.
+### Files required in the same folder:
+	•	run.py (main orchestrator)
+	•	secure_sketch_v20251015.1.elf (the firmware)
+	•	identify_hash.py, test_candidates.py (helpers)
+	•	Invocation: python3 run.py from the directory above.
+
+## Step-by-step implementation (what the scripts do)
+### Strings extraction (ELF → strings_all.txt)
+
+***run.py runs the system strings utility on the ELF:***
+	•	function: extract_strings(firmware="firmware.elf", minlen=4, output_file="strings_all.txt")
+	•	command executed internally: strings -n 4 <firmware> > strings_all.txt
+
+***Result files:***
+	•	strings_all.txt — all printable substrings of the ELF.
+This gives an initial candidate pool (function names, messages, salts, constant keys, debug strings, etc.).
 # Results 
 
 # Vulnerability assessment 
