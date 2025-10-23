@@ -132,7 +132,7 @@ Important: the Arduino Uno hardware UART pins are D0 (RX) and D1 (TX). D10/D11 a
 
 Then connect de USB-TTL to your computer with the usb cable, you should have something like that :
 
-![Wiring pic]([USB-TTL_TO_Arduino.jpg](https://github.com/AngeEcam/Embedded-Security/blob/master/img/USB-TTL_TO_Arduino.jpg))
+![Wiring pic](https://github.com/AngeEcam/Embedded-Security/blob/master/img/USB-TTL_TO_Arduino.jpg)
 
 After that flash the firmware on the Arduino follow the teacher’s wiki for the exact flashing procedure: https://github.com/parastuffs/Embedded-Security/wiki 
 and download the project repo: https://github.com/AngeEcam/Embedded-Security.git
