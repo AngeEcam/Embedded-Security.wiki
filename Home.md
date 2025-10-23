@@ -31,12 +31,12 @@ The attack is implemented as a small toolchain around the firmware ELF and a few
 python3 run.py
 ```
 **run.py** orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
-	1.	extract readable strings from the ELF,
-	2.	prioritize / clean candidate strings that look like possible passwords/phrases,
-	3.	(optionally) try those candidates against the physical device over serial using test_candidates.py if a device is connected,
-	4.	parse the serial log to find the target hash and salt returned by the vault,
-	5.	feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
 
+1. extract readable strings from the ELF,
+2. prioritize / clean candidate strings that look like possible passwords/phrases,
+3. (optionally) try those candidates against the physical device over serial using test_candidates.py if a device is connected,
+4. parse the serial log to find the target hash and salt returned by the vault,
+5. feed the candidate list, target hash and salt to identify_hash.py which runs hashing/HMAC tests and reports a match.
 ## Preconditions / environment
 	•	Environment Python 3 installed (you run python3 run.py).
 ### Required external utilities/libraries:
