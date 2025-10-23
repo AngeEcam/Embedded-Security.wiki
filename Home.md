@@ -17,7 +17,7 @@ After a preliminary analysis of the firmware and the hardware setup, several att
 Initially, the goal was to interface the ChipWhisperer Nano with the target (an Arduino Uno) to perform physical fault injection and timing-based measurements. However, due to hardware limitations (Unable to communicate with the uno via serial port) this approach could not be carried out in time.
 To maintain the project’s objectives and demonstrate a reproducible and verifiable exploit, the focus shifted toward a software-based attack directly on the ELF binary of the vault firmware.
 
-This software attack vector was chosen because:
+####This software attack vector was chosen because:
 	•	It directly targets the same vulnerability that a physical attack would exploit (lack of protection and information leakage within the firmware).
 	•	It remains fully reproducible without requiring physical measurement equipment.
 	•	It allows clear observation and validation of the attack path and retrieval of the secret.
