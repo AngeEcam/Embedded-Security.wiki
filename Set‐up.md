@@ -1,6 +1,7 @@
 # Flash the firmware on the Arduno Uno 
 
 ![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/Arduino.png)
+
 The first step is to upload the firmware to the Arduino Uno using the command described in this wiki : https://github.com/parastuffs/Embedded-Security/wiki
 
 
