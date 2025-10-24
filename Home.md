@@ -178,7 +178,10 @@ Fix:
 * Add a delay (e.g., 500 ms) between attempts.
 
 
-! EEPROM is not fully secure !
+! EEPROM is not fully secure ! 
+Stocker digest (hash) et pas le secret ?
+* Si tu stockes le digest, l’application peut vérifier un mot de passe via calcul du KDF et comparaison constante sans jamais détenir le secret en clair.
+* Ainsi, le binaire/strings ne divulgue rien utile.
 
 # Secondary attack and improvement 
 
