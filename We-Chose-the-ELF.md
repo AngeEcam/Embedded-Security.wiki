@@ -46,8 +46,10 @@ python3 run.py
 ```
 # Mission: Completed
 
-<p align="center">
-  <img src="https://github.com/AngeEcam/Embedded-Security/blob/master/img/pwd.png" width="200"/>
-  <img src="https://github.com/AngeEcam/Embedded-Security/blob/master/img/hash.png" width="200"/>
-  <img src="https://github.com/AngeEcam/Embedded-Security/blob/master/img/mission-impossible.png" width="200"/>
-</p>
+<div align="center">
+
+![pwd](https://github.com/AngeEcam/Embedded-Security/blob/master/img/pwd.png)
+![hash](https://github.com/AngeEcam/Embedded-Security/blob/master/img/hash.png)
+![mission](https://github.com/AngeEcam/Embedded-Security/blob/master/img/mission-impossible.png)
+
+</div>
