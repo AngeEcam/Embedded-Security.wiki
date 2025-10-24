@@ -7,7 +7,7 @@ To maintain the project’s objectives and demonstrate a reproducible and verifi
 # Attack implementation 
 The attack is implemented as a small toolchain around the firmware ELF and a few helper scripts. The main entry point is run.py.
 
-**run.py** orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
+[run.py](https://github.com/AngeEcam/Embedded-Security/blob/master/Project/run.py) orchestrates a sequence of actions that transform the ELF into a small, reproducible attack pipeline:
 
 1. extract readable strings from the ELF,
 2. prioritize / clean candidate strings that look like possible passwords/phrases,
