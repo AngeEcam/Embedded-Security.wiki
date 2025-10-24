@@ -18,3 +18,6 @@ The Arduino Uno's hardware UART is located on pins D0 (RX) and D1 (TX), but the 
 | RX | Pin D11 | Serial reception from the Arduino |
 | GND | GND | Common ground |
 | 5V | 5V | 5V power supply to the Arduino |
+
+Then connect de USB-TTL to your computer with the usb cable.
+
