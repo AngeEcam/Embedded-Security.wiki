@@ -26,4 +26,5 @@ When initiating serial communication, you should obtain the following:
 ![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/Serial_communictaion.png)
 
 # Linux/macOS > Windows
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/Drake-meme.png)
 A Linux or macOS system is required to run and test the scripts
