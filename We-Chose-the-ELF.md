@@ -17,3 +17,14 @@ The attack is implemented as a small toolchain around the firmware ELF and a few
 
 # Break it yourself
 Download or clone the following repository : https://github.com/AngeEcam/Embedded-Security.git
+
+Open the "Project" directory in Vscode and set up a Python virtual environment:
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+Then install the dependencies:
+```bash
+pip install --upgrade pip 
+pip install -r requirements.txt
+```
