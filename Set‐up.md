@@ -24,10 +24,3 @@ Then connect de USB-TTL to your computer with the usb cable.
 When initiating serial communication, you should obtain the following:
 
 ![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/Serial_communictaion.png)
-
-# Environment Setup
-To run the analysis scripts, you need a Python environment with the required dependencies and GNU binutils installed. It is recommended to use a virtual environment (e.g. `venv` or `conda`):
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
