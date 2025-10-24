@@ -153,7 +153,32 @@ The found.txt output file contained the details of the successful match, includi
 
 # Vulnerability assessment 
 CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:P/CR:H/IR:L/AR:L/MAV:L/MAC:L/MAT:N/MPR:N/MUI:N/MVC:H/MVI:L/MVA:N/MSC:N/MSI:N/MSA:N/S:N/AU:Y/R:U/V:C/RE:L/U:Amber
+
 # Design of a countermeasure 
+1) Remove all plaintext secrets from firmware
+Problem:
+PASSWORD and secret are stored as plain strings in flash (.rodata) and are visible with strings firmware.elf.
+
+Fix:
+
+* Do not hardcode any password or secret in code.
+* Store only a hash (digest) of the password, or load the secret from EEPROM or a secure element at runtime.
+* Provision the digest once during setup (for instance, via a serial command or a provisioning script).
+
+2) Stop printing sensitive material (hash & salt)
+
+3) Add password verification delay & attempt limit
+
+Problem:
+No rate limiting → brute-force possible.
+
+Fix:
+
+* Introduce a counter (failed_attempts) and lockout after N wrong attempts.
+* Add a delay (e.g., 500 ms) between attempts.
+
+
+! EEPROM is not fully secure !
 
 # Secondary attack and improvement 
 
