@@ -1,3 +1,4 @@
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/elf.png)
 # Attack Vector
 After a preliminary analysis of the firmware and the hardware setup, several attack vectors were considered, including glitch, side-channel, and software-level attacks.  
 Initially, the goal was to interface the ChipWhisperer Nano with the target (an Arduino Uno) to perform physical Power Analysis. However, due to hardware limitations (Unable to communicate with the uno via serial port) this approach could not be carried out in time.
