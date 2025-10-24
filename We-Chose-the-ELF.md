@@ -44,3 +44,7 @@ Execute the run.py script, but remember to update your serial port configuration
 ```bash
 python3 run.py 
 ```
+# Mission: Completed
+
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/pwd.png)
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/hash.png)
