@@ -38,3 +38,8 @@ brew install binutils
 ```bash
 sudo apt install binutils   
 ```
+Execute the run.py script, but remember to update your serial port configuration in run.py:
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/adaptation-fct.png)
+```bash
+python3 run.py 
+```
