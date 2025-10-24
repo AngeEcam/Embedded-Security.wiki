@@ -22,4 +22,5 @@ The Arduino Uno's hardware UART is located on pins D0 (RX) and D1 (TX), but the 
 Then connect de USB-TTL to your computer with the usb cable.
 
 When initiating serial communication, you should obtain the following:
-![]https://github.com/AngeEcam/Embedded-Security/blob/master/img/Serial_communictaion.png
+
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/Serial_communictaion.png)
