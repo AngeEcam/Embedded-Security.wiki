@@ -9,4 +9,5 @@ The first step is to upload the firmware to the Arduino Uno using the command de
 # Serial Port Connection
 
 The Arduino Uno's hardware UART is located on pins D0 (RX) and D1 (TX), but the firmware implements SoftwareSerial on pins D10 and D11 instead. We therefore use a USB-to-UART adapter for the serial connection.
-!(https://github.com/AngeEcam/Embedded-Security/blob/master/img/USB-TTL.png)
+
+![](https://github.com/AngeEcam/Embedded-Security/blob/master/img/USB-TTL.png)
